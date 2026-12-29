@@ -15,7 +15,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
 public class CleanHud implements ClientModInitializer {
-    private static final int WIDTH = 110;
     private int x = 6, y = 6;
 
     @Override
@@ -59,7 +58,6 @@ public class CleanHud implements ClientModInitializer {
             ItemStack s = player.getItemBySlot(slot);
             if (s.isEmpty() || !s.isDamageableItem()) continue;
             int pct = 100 * (s.getMaxDamage() - s.getDamageValue()) / s.getMaxDamage();
-            g.fill(x, line, x + WIDTH, line + 18, 0x90000000);
             g.item(s, x + 2, line + 1);
             g.text(mc.font, pct + "%", x + 24, line + 5, pct > 50 ? 0xFF55FF55 : pct > 20 ? 0xFFFFAA00 : 0xFFFF5555, true);
             line += 18;
@@ -75,7 +73,6 @@ public class CleanHud implements ClientModInitializer {
     }
 
     private int row(GuiGraphicsExtractor g, Minecraft mc, int top, String text, int color) {
-        g.fill(x, top, x + Math.max(WIDTH, mc.font.width(text) + 8), top + 12, 0x90000000);
         g.text(mc.font, text, x + 4, top + 2, color, true);
         return top + 12;
     }
