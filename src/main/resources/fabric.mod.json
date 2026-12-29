@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "cleanpvphud",
+  "version": "1.0.0",
+  "name": "Clean PvP HUD",
+  "description": "A small, clean HUD: FPS, ping, totems, armour and potion timers.",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.cleanhud.CleanHud"] },
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4", "fabric-api": "*", "java": ">=25" }
+}
